@@ -23,6 +23,7 @@ export const HERO_IMAGES: ReadonlySet<string> = new Set([
   'blog-the-stamp-said-twelve-checks-ran-two-had',
   'blog-three-launches-in-one-week-is-a-warning',
   'blog-two-leaders-one-goal-two-definitions',
+  'blog-what-a-list-of-280-items-was-hiding',
   'blog-what-founders-ask-before-they-trust-an-ai-operating-system-for-a-business',
   'blog-what-your-team-should-never-paste-into-ai',
   'blog-where-it-hurts-most-is-not-a-filter',
