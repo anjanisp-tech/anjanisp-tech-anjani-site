@@ -13,6 +13,7 @@ export const HERO_IMAGES: ReadonlySet<string> = new Set([
   'blog-devotion-is-a-schedule',
   'blog-every-agent-i-build-now-ships-with-a-list-of-what-it-must-not-do',
   'blog-every-business-is-the-same-seven-boxes',
+  'blog-everyone-agreed-and-nothing-moved',
   'blog-good-execution-kept-me-from-choosing',
   'blog-how-a-small-firm-can-start-with-ai-safely',
   'blog-i-nearly-turned-away-the-right-client',
