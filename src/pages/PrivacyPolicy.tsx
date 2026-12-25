@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
             <h1 className="text-4xl md:text-6xl font-bold mb-12">Privacy Policy</h1>
             
             <div className="prose prose-lg prose-accent max-w-none text-accent-light">
-              <p className="font-bold">Effective Date: 19 November 2026</p>
+              <p className="font-bold">Effective Date: 25 December 2026</p>
               <p>Website: <a href="https://www.anjanipandey.com/" className="text-accent hover:underline">https://www.anjanipandey.com/</a></p>
               
               <div className="bg-muted/30 p-6 rounded-sm border border-border mb-12">
@@ -141,10 +141,15 @@ export default function PrivacyPolicy() {
               <p>This website can use:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Essential cookies</li>
-                <li>Analytics services such as Google Analytics or similar tools</li>
+                <li>Google Analytics, which counts visits and shows which pages are read</li>
+                <li>Microsoft Clarity, which shows how visitors move, click and scroll, through heatmaps and session recordings</li>
               </ul>
-              <p>Cookies can collect anonymized traffic data. You can disable cookies through browser settings.</p>
-              <p>Where required by law, cookie consent mechanisms can be put in place.</p>
+              <p>
+                What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. I use this data to improve the website. Microsoft also processes it, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.
+              </p>
+              <p>
+                If you press Decline on the cookie banner, Clarity stays off and Google Analytics sets no new cookies. In Europe and the United Kingdom, both wait until you press Accept. Elsewhere they are on unless you decline. You can also block or delete cookies in your browser settings.
+              </p>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">10. Data Security</h2>
               <p>

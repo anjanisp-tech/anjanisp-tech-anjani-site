@@ -27,6 +27,9 @@ export default function ConsentBanner() {
         ad_personalization: granted ? 'granted' : 'denied',
       });
     }
+    // Clarity follows the same choice (helpers live in public/clarity.js).
+    const w = window as any;
+    if (granted) w.apLoadClarity?.(); else w.apStopClarity?.();
     setShow(false);
   };
 
