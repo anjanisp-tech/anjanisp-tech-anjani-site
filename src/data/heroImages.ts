@@ -32,6 +32,7 @@ export const HERO_IMAGES: ReadonlySet<string> = new Set([
   'blog-which-first-job-to-give-ai-in-a-small-firm',
   'blog-why-i-still-approve-all-my-own-work',
   'blog-why-team-conflicts-land-on-the-founder',
+  'blog-work-approved-before-the-rules-changed',
   'blog-your-calendar-is-your-real-strategy',
   'blog-your-second-business-gets-your-leftovers',
   'case-112-scheduled-jobs-and-how-many-really-ran',
