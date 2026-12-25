@@ -58,7 +58,7 @@ export default function ConsentBanner() {
         {/* text-white set on the <p> itself: the base-layer p colour (grey ink) was winning
             over the parent's text-white, leaving grey on near-black (about 2:1). 2026-10-01 */}
         <p className="text-sm leading-relaxed flex-1 text-white">
-          If you accept, this site uses cookies: Google Analytics to count visits and Microsoft Clarity to record how you move, click and scroll, so I can improve the pages. What you type is hidden. If you decline, no analytics cookies are set and nothing is recorded. See the{' '}
+          If you accept, this site uses cookies: Google Analytics to count visits and Microsoft Clarity to record how you move, click and scroll, so I can improve the pages. What you type is hidden. If you decline, no analytics cookies are set, Clarity stays off, and Google only gets a basic page count without cookies. See the{' '}
           <a href="/privacy" className="underline decoration-white/40 hover:decoration-white underline-offset-4">Privacy Policy</a>.
         </p>
         <div className="flex gap-3 shrink-0">
