@@ -145,7 +145,7 @@ export default function PrivacyPolicy() {
                 <strong>Microsoft Clarity</strong> records how you move, click and scroll, through heatmaps and session recordings. It runs only if you press Accept, wherever you are. What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. Microsoft also processes this data, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.
               </p>
               <p>
-                I use both to improve this website. They are not used for advertising. This website also stores your cookie choice in your browser.
+                I use both to improve this website, not for advertising. This website also stores your cookie choice in your browser.
               </p>
               <p>
                 You can change your choice at any time:{' '}
