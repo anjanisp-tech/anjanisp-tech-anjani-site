@@ -28,9 +28,19 @@ function uuid(): string {
   });
 }
 
+// Privacy rule (2026-12-25): ids are kept in the browser only after Accept on the cookie
+// banner. Otherwise they last for this page load only and nothing is stored.
+const memAnon = uuid();
+const memSess = uuid();
+
+function accepted(): boolean {
+  try { return window.localStorage.getItem('ap-cookie-consent-v2') === 'granted'; } catch { return false; }
+}
+
 function getAnonId(): string {
   if (typeof window === 'undefined') return '';
   try {
+    if (!accepted()) { window.localStorage.removeItem(ANON_STORAGE_KEY); return memAnon; }
     let id = window.localStorage.getItem(ANON_STORAGE_KEY);
     if (!id) {
       id = uuid();
@@ -45,6 +55,7 @@ function getAnonId(): string {
 function getSessionId(): string {
   if (typeof window === 'undefined') return '';
   try {
+    if (!accepted()) { window.sessionStorage.removeItem(SESSION_STORAGE_KEY); return memSess; }
     let id = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
     if (!id) {
       id = uuid();

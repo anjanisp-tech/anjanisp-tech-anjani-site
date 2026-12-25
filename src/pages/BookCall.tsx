@@ -104,7 +104,7 @@ export default function BookCall() {
                 </div>
                 <div className="bg-white rounded-sm border border-border overflow-hidden">
                   <iframe 
-                    src={`${FIT_CALL_URL}?hide_landing_page_details=1&hide_gdpr_banner=1`} 
+                    src={`${FIT_CALL_URL}?hide_landing_page_details=1`} 
                     width="100%" 
                     height="700" 
                     frameBorder="0"

@@ -8,6 +8,7 @@ const KEY = 'ap-cookie-consent-v2';
 const OLD_KEY = 'ap-cookie-consent';
 
 function clearAnalyticsCookies() {
+  try { localStorage.removeItem('_apf_anon'); sessionStorage.removeItem('_apf_sess'); } catch (e) { /* ignore */ }
   const host = window.location.hostname.replace(/^www\./, '');
   document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
     ['', `; domain=.${host}`, `; domain=${window.location.hostname}`].forEach((d) => {

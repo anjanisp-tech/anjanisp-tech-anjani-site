@@ -623,9 +623,20 @@
       } catch (_) { return uuid(); }
     }
 
-    let anonId = '', sessionId = '';
-    try { anonId    = readOrSet(window.localStorage,   '_apf_anon'); } catch (_) { anonId = uuid(); }
-    try { sessionId = readOrSet(window.sessionStorage, '_apf_sess'); } catch (_) { sessionId = uuid(); }
+    // Privacy rule (2026-12-25): the ids are kept in the browser only after Accept on the
+    // cookie banner. Otherwise they are new on every page load and nothing is stored.
+    let accepted = false;
+    try { accepted = window.localStorage.getItem('ap-cookie-consent-v2') === 'granted'; } catch (_) {}
+    let anonId = uuid(), sessionId = uuid();
+    try {
+      if (accepted) {
+        anonId    = readOrSet(window.localStorage,   '_apf_anon');
+        sessionId = readOrSet(window.sessionStorage, '_apf_sess');
+      } else {
+        window.localStorage.removeItem('_apf_anon');
+        window.sessionStorage.removeItem('_apf_sess');
+      }
+    } catch (_) {}
 
     const qp = new URLSearchParams(window.location.search);
     const utm = {

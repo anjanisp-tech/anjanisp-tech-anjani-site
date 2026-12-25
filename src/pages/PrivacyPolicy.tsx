@@ -53,7 +53,10 @@ export default function PrivacyPolicy() {
                 <li>Book a call</li>
                 <li>Subscribe to updates</li>
                 <li>Send a direct inquiry</li>
-                <li>Use the chat assistant on this site (the messages you type)</li>
+                <li>Use the chat assistant on this site (your messages and its replies are saved)</li>
+                <li>Use the AI check, the team check or the workshop form (your answers are saved)</li>
+                <li>Use the cost calculator (the numbers you enter are saved, with your email only if you give it)</li>
+                <li>Post a comment (your name and comment are shown publicly)</li>
               </ul>
               <p>You can provide:</p>
               <ul className="list-disc pl-6 space-y-2">
@@ -145,7 +148,10 @@ export default function PrivacyPolicy() {
                 <strong>Microsoft Clarity</strong> records how you move, click and scroll, through heatmaps and session recordings. It runs only if you press Accept, wherever you are. What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. Microsoft also processes this data, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.
               </p>
               <p>
-                I use both to improve this website, not for advertising. This website also stores your cookie choice in your browser.
+                <strong>My own visit count</strong> covers The OS page and the Work with me page. It notes the page, the link you came from and clicks on the main buttons. It keeps a random ID in your browser only if you press Accept.
+              </p>
+              <p>
+                I use all of these to improve this website, not for advertising. This website also stores your cookie choice in your browser.
               </p>
               <p>
                 You can change your choice at any time:{' '}
@@ -165,10 +171,13 @@ export default function PrivacyPolicy() {
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">11. Third-Party Service Providers</h2>
               <p>The website can use third-party services such as:</p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>Hosting providers</li>
-                <li>Analytics platforms</li>
-                <li>Scheduling tools</li>
-                <li>Email service providers</li>
+                <li>Vercel: hosting and server logs</li>
+                <li>Neon and Supabase: databases for form answers, sign-ups, comments, chat messages and my own visit count</li>
+                <li>Google: Analytics, page fonts, and Google Sheets for AI check and team check answers</li>
+                <li>Microsoft: Clarity recordings, only if you press Accept</li>
+                <li>Cal.com: booking calls. Its calendar loads on the booking page and can set its own cookies</li>
+                <li>Resend: sending email and keeping the email list</li>
+                <li>Cloudflare: the robot check on the Starter Kit form</li>
                 <li>AI chat assistant: Google's Gemini API processes the messages you type into the chat assistant to generate replies</li>
               </ul>
               <p>

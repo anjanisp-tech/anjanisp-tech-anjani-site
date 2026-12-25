@@ -11,6 +11,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import ChatAssistant from './components/ChatAssistant';
+import ConsentBanner from './components/ConsentBanner';
 import './chat-embed.css';
 
 function mount() {
@@ -22,6 +23,8 @@ function mount() {
   createRoot(el).render(
     <StrictMode>
       <ChatAssistant />
+      {/* /os sits outside the React app, so it never showed the cookie banner (2026-12-25). */}
+      <ConsentBanner />
     </StrictMode>
   );
 }
