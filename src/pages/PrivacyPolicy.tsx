@@ -142,7 +142,7 @@ export default function PrivacyPolicy() {
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">9. Cookies and Analytics</h2>
               <p>
-                <strong>Google Analytics</strong> counts visits and shows which pages are read. In the EEA, the United Kingdom and Switzerland, it sets no cookies unless you press Accept on the cookie banner. In other countries, its cookies are on from your first visit unless you press Decline. Without cookies, it still sends Google basic signals, such as the page viewed.
+                <strong>Google Analytics</strong> counts visits and shows which pages are read. It sets no cookies unless you press Accept on the cookie banner, wherever you are. Without cookies, it still sends Google basic signals, such as the page viewed.
               </p>
               <p>
                 <strong>Microsoft Clarity</strong> records how you move, click and scroll, through heatmaps and session recordings. It runs only if you press Accept, wherever you are. What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. Microsoft also processes this data, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.

@@ -218,29 +218,30 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
       window.gtag = gtag;
-      // Consent Mode v2, region-scoped (2026-07-13): analytics granted by default outside
-      // EEA/UK/CH (most traffic is India; blanket-deny meant GA4 key events never recorded),
-      // denied by default where consent law requires it. Ad signals stay denied everywhere.
-      // The banner remains the opt-out: a stored 'denied' choice is re-applied below.
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'granted',
-        wait_for_update: 500
-      });
+      // Consent Mode v2. Since 2026-12-25 (Anjani): analytics cookies stay off in EVERY country
+      // until the visitor presses Accept. Ad signals stay denied everywhere, always.
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: 'denied',
-        wait_for_update: 500,
-        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        wait_for_update: 500
       });
       try {
         // -v2 since 2026-12-25; an older Decline still counts, an older Accept is asked again.
         var apConsent = localStorage.getItem('ap-cookie-consent-v2') || (localStorage.getItem('ap-cookie-consent') === 'denied' ? 'denied' : null);
         if (apConsent === 'granted') { gtag('consent', 'update', { analytics_storage: 'granted' }); }
+        else {
+          // Remove analytics cookies left by visits made before the 2026-12-25 change.
+          document.cookie.split(';').forEach(function (c) {
+            var n = c.split('=')[0].trim();
+            if (!/^(_ga|_clck|_clsk)/.test(n)) return;
+            var h = location.hostname, b = h.replace(/^www\./, '');
+            ['', '; domain=.' + b, '; domain=' + h].forEach(function (d) {
+              document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+          });
+        }
         if (apConsent === 'denied') { gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
       } catch (e) {}
       gtag('js', new Date());

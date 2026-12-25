@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Cookie banner. Google Analytics defaults by region (set in index.html); Microsoft Clarity
+// Cookie banner. Google Analytics cookies are off until Accept (set in index.html); Microsoft Clarity
 // runs only after Accept, everywhere (public/clarity.js). Ad signals stay denied, always.
 // The privacy page button fires 'ap-cookie-choice' to open this again, so a visitor can
 // change the answer as easily as they gave it (2026-12-25).
@@ -58,7 +58,7 @@ export default function ConsentBanner() {
         {/* text-white set on the <p> itself: the base-layer p colour (grey ink) was winning
             over the parent's text-white, leaving grey on near-black (about 2:1). 2026-10-01 */}
         <p className="text-sm leading-relaxed flex-1 text-white">
-          This site uses Google Analytics to count visits. If you accept, Microsoft Clarity also records how you move, click and scroll, so I can improve the pages. What you type is hidden. Decline turns off analytics cookies and recording. See the{' '}
+          If you accept, this site uses cookies: Google Analytics to count visits and Microsoft Clarity to record how you move, click and scroll, so I can improve the pages. What you type is hidden. If you decline, no analytics cookies are set and nothing is recorded. See the{' '}
           <a href="/privacy" className="underline decoration-white/40 hover:decoration-white underline-offset-4">Privacy Policy</a>.
         </p>
         <div className="flex gap-3 shrink-0">
