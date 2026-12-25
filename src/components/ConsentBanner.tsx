@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react';
 
-// Google Consent Mode v2 banner. Analytics is denied by default (set in index.html);
-// GA4 cookies are written only after the visitor accepts here. Choice persists in localStorage.
-const KEY = 'ap-cookie-consent';
+// Cookie banner. Google Analytics defaults by region (set in index.html); Microsoft Clarity
+// runs only after Accept, everywhere (public/clarity.js). Ad signals stay denied, always.
+// The privacy page button fires 'ap-cookie-choice' to open this again, so a visitor can
+// change the answer as easily as they gave it (2026-12-25).
+const KEY = 'ap-cookie-consent-v2';
+const OLD_KEY = 'ap-cookie-consent';
+
+function clearAnalyticsCookies() {
+  const host = window.location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+    ['', `; domain=.${host}`, `; domain=${window.location.hostname}`].forEach((d) => {
+      document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+    });
+  });
+}
 
 export default function ConsentBanner() {
   const [show, setShow] = useState(false);
@@ -10,10 +22,13 @@ export default function ConsentBanner() {
   useEffect(() => {
     try {
       const v = localStorage.getItem(KEY);
-      setShow(v !== 'granted' && v !== 'denied');
+      setShow(v !== 'granted' && v !== 'denied' && localStorage.getItem(OLD_KEY) !== 'denied');
     } catch (e) {
       setShow(true);
     }
+    const reopen = () => setShow(true);
+    window.addEventListener('ap-cookie-choice', reopen);
+    return () => window.removeEventListener('ap-cookie-choice', reopen);
   }, []);
 
   const decide = (granted: boolean) => {
@@ -22,14 +37,15 @@ export default function ConsentBanner() {
     if (typeof g === 'function') {
       g('consent', 'update', {
         analytics_storage: granted ? 'granted' : 'denied',
-        ad_storage: granted ? 'granted' : 'denied',
-        ad_user_data: granted ? 'granted' : 'denied',
-        ad_personalization: granted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
       });
     }
     // Clarity follows the same choice (helpers live in public/clarity.js).
     const w = window as any;
-    if (granted) w.apLoadClarity?.(); else w.apStopClarity?.();
+    if (granted) w.apLoadClarity?.();
+    else { w.apStopClarity?.(); clearAnalyticsCookies(); }
     setShow(false);
   };
 
@@ -41,7 +57,7 @@ export default function ConsentBanner() {
         {/* text-white set on the <p> itself: the base-layer p colour (grey ink) was winning
             over the parent's text-white, leaving grey on near-black (about 2:1). 2026-10-01 */}
         <p className="text-sm leading-relaxed flex-1 text-white">
-          I use cookies for analytics to understand how the site is used. Accept to allow analytics, or decline to keep it off. See the{' '}
+          This site uses Google Analytics to count visits. If you accept, Microsoft Clarity also records how you move, click and scroll, so I can improve the pages. What you type is hidden. Decline turns off analytics cookies and recording. See the{' '}
           <a href="/privacy" className="underline decoration-white/40 hover:decoration-white underline-offset-4">Privacy Policy</a>.
         </p>
         <div className="flex gap-3 shrink-0">

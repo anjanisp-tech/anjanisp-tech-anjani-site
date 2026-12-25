@@ -83,7 +83,7 @@ export default function PrivacyPolicy() {
                 If you are located in the European Economic Area (EEA) or United Kingdom, personal data is processed under one or more of the following lawful bases:
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Consent</strong>: when you voluntarily submit information</li>
+                <li><strong>Consent</strong>: when you voluntarily submit information, or press Accept on the cookie banner</li>
                 <li><strong>Legitimate Interest</strong>: to operate, improve, and secure the website</li>
                 <li><strong>Contractual Necessity</strong>: if you enter into a consulting engagement</li>
                 <li><strong>Legal Obligation</strong>: if required under applicable law</li>
@@ -138,17 +138,20 @@ export default function PrivacyPolicy() {
               </p>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">9. Cookies and Analytics</h2>
-              <p>This website can use:</p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Essential cookies</li>
-                <li>Google Analytics, which counts visits and shows which pages are read</li>
-                <li>Microsoft Clarity, which shows how visitors move, click and scroll, through heatmaps and session recordings</li>
-              </ul>
               <p>
-                What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. I use this data to improve the website. Microsoft also processes it, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.
+                <strong>Google Analytics</strong> counts visits and shows which pages are read. In the EEA, the United Kingdom and Switzerland, it sets no cookies unless you press Accept on the cookie banner. In other countries, its cookies are on from your first visit unless you press Decline. Without cookies, it still sends Google basic signals, such as the page viewed.
               </p>
               <p>
-                If you press Decline on the cookie banner, Clarity stays off and Google Analytics sets no new cookies. In Europe and the United Kingdom, both wait until you press Accept. Elsewhere they are on unless you decline. You can also block or delete cookies in your browser settings.
+                <strong>Microsoft Clarity</strong> records how you move, click and scroll, through heatmaps and session recordings. It runs only if you press Accept, wherever you are. What you type into forms, and everything in the chat assistant window, is hidden before Clarity receives the recording. Microsoft also processes this data, as described in the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Microsoft Privacy Statement</a>.
+              </p>
+              <p>
+                I use both to improve this website. They are not used for advertising. This website also stores your cookie choice in your browser.
+              </p>
+              <p>
+                You can change your choice at any time:{' '}
+                <button type="button" onClick={() => window.dispatchEvent(new Event('ap-cookie-choice'))} className="font-bold text-accent underline underline-offset-4">
+                  Change my cookie choice
+                </button>
               </p>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">10. Data Security</h2>

@@ -1,27 +1,20 @@
 /* Microsoft Clarity for anjanipandey.com (2026-12-25). Shows how visitors move,
    click and scroll. Loaded by index.html and public/os/index.html.
-   Same rules as metmov.com:
+   Rules (Anjani, 2026-12-25: act by the privacy laws everywhere):
+   - runs ONLY after the visitor presses Accept, in every country
    - live site only, so preview and local visits never reach the numbers
    - never on /admin
-   - Europe (by browser time zone; unreadable counts as Europe): only after Accept
-   - elsewhere: on by default; a stored Decline always wins
-   The chat window carries data-clarity-mask, so its messages are never sent. */
+   - Decline, now or later, stops it and clears its cookies
+   The chat window carries data-clarity-mask, so its messages are never sent.
+   The choice key is -v2 because the older Accept did not mention recording. */
 (function () {
-  var KEY = 'ap-cookie-consent';
+  var KEY = 'ap-cookie-consent-v2';
   var CLARITY_ID = 'zyefv12ixv';
   var live = ['anjanipandey.com', 'www.anjanipandey.com'].indexOf(location.hostname) !== -1;
   var loaded = false;
 
-  function choice() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  }
-
-  function consentRequiredHere() {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      return tz === '' || tz.indexOf('Europe/') === 0 || tz === 'Asia/Nicosia' || tz === 'Asia/Famagusta' ||
-        ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe'].indexOf(tz) !== -1;
-    } catch (e) { return true; }
+  function accepted() {
+    try { return localStorage.getItem(KEY) === 'granted'; } catch (e) { return false; }
   }
 
   function signal(analytics) {
@@ -30,9 +23,7 @@
 
   // Called on page load, and by the cookie banner when the visitor accepts.
   window.apLoadClarity = function () {
-    if (!live || location.pathname.indexOf('/admin') === 0) return;
-    var v = choice();
-    if (v === 'denied' || (v !== 'granted' && consentRequiredHere())) return;
+    if (!live || !accepted() || location.pathname.indexOf('/admin') === 0) return;
     if (!loaded) {
       loaded = true;
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
@@ -49,6 +40,8 @@
     if (!loaded || typeof window.clarity !== 'function') return;
     signal('denied');
     window.clarity('consent', false);
+    // Reload so nothing is running for the rest of this visit.
+    setTimeout(function () { location.reload(); }, 400);
   };
 
   window.apLoadClarity();
