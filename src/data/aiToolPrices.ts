@@ -5,8 +5,8 @@
  * Never add a price that was not read on a maker page that day; write "not checked" instead.
  */
 
-export const LAST_CHECKED = '2026-11-26';
-export const LAST_CHECKED_LABEL = '26 November 2026';
+export const LAST_CHECKED = '2026-12-24';
+export const LAST_CHECKED_LABEL = '24 December 2026';
 
 export interface PriceRow {
   tool: string;
@@ -18,11 +18,11 @@ export interface PriceRow {
 }
 
 export const priceRows: PriceRow[] = [
-  { tool: 'Claude', plan: 'Team, standard seat', usdYearly: '20', usdMonthly: '25', inr: 'Not shown in rupees on maker page', seats: '2 to 150' },
-  { tool: 'Claude', plan: 'Team, premium seat', usdYearly: '100', usdMonthly: '125', inr: 'Not shown in rupees on maker page', seats: '2 to 150' },
+  { tool: 'Claude', plan: 'Team, standard seat', usdYearly: '20', usdMonthly: '25', inr: '2,399 yearly, 2,999 monthly (GST included)', seats: '2 to 150' },
+  { tool: 'Claude', plan: 'Team, premium seat', usdYearly: '100', usdMonthly: '125', inr: '11,999 yearly, 14,999 monthly (GST included)', seats: '2 to 150' },
   { tool: 'Claude', plan: 'Enterprise', usdYearly: '20 plus usage at API rates', usdMonthly: 'Not offered', inr: 'Not shown in rupees on maker page', seats: '20 minimum' },
-  { tool: 'ChatGPT', plan: 'Business, standard seat', usdYearly: '20', usdMonthly: '25', inr: 'Not shown in rupees on maker page', seats: '2 or more' },
-  { tool: 'ChatGPT', plan: 'Business, premium seat', usdYearly: '100', usdMonthly: '125', inr: 'Not shown in rupees on maker page', seats: '2 or more' },
+  { tool: 'ChatGPT', plan: 'Business, standard seat', usdYearly: '20', usdMonthly: '25', inr: 'Not shown in rupees on maker page', seats: '1 to 200' },
+  { tool: 'ChatGPT', plan: 'Business, premium seat', usdYearly: '100', usdMonthly: '125', inr: 'Not shown in rupees on maker page', seats: '1 to 200' },
   { tool: 'ChatGPT', plan: 'Enterprise', usdYearly: 'Contact sales', usdMonthly: 'Contact sales', inr: 'Contact sales', seats: 'Not stated' },
   { tool: 'Gemini', plan: 'Workspace Business Starter', usdYearly: 'Not checked', usdMonthly: 'Not checked', inr: '270 yearly', seats: 'Up to 300' },
   { tool: 'Gemini', plan: 'Workspace Business Standard', usdYearly: 'Not checked', usdMonthly: 'Not checked', inr: '1,080 yearly (864 on offer)', seats: 'Up to 300' },
@@ -34,8 +34,8 @@ export const priceRows: PriceRow[] = [
 
 /** Short notes shown under the price table. */
 export const priceNotes: string[] = [
-  'Prices are per person per month, before tax. Rupee prices are before GST.',
-  "Google's India page shows rupees. The Claude and ChatGPT pages showed US dollars only, so their rupee price is whatever the checkout shows.",
+  'Prices are per person per month, before tax. Rupee prices are before GST, except Claude, whose India page includes 18% GST.',
+  "Claude, Google and Microsoft show rupees on their India pages. The ChatGPT page showed US dollars only, so its rupee price is whatever the checkout shows.",
   "Google's price covers the whole Workspace suite, so a firm already on Workspace isn't paying twice.",
   "Microsoft's add-on offer runs until 31 December 2026, for firms that already have an eligible Microsoft 365 Business plan.",
   "Google's dollar prices weren't checked this month. Its page only showed local currency from India, so those cells say not checked.",
