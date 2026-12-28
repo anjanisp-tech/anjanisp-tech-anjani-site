@@ -39,7 +39,7 @@ const servicesFaqs: { q: string; a: string }[] = [
   },
   {
     q: 'Does Anjani Pandey also work with businesses?',
-    a: 'Yes, through MetMov, the firm I founded. After a team workshop, a firm can move to MetMov\'s Safe AI Setup and then to Diagnose, which takes 14 working days and leads into an install of about 90 days. The details are at metmov.com.',
+    a: 'Yes, through MetMov, the firm I founded. After a team workshop, a firm can move to MetMov\'s Safe AI Setup and then to the Check, which finds what is breaking in how the firm runs. MetMov then fixes it with your team in three stages, called Stand, Walk and Run, and you decide after each one whether to go on. The details are at metmov.com.',
   },
 ];
 
@@ -74,7 +74,7 @@ export default function Services() {
     <div className="bg-white min-h-screen">
       <SEO
         title="AI Workshops and AI Setup for Small Firms | Anjani Pandey"
-        description="AI workshops for teams, an AI Readiness Review, and AI setup for individuals, from Anjani Pandey. Firms that want more go on to MetMov's Safe AI Setup and Diagnose."
+        description="AI workshops for teams, an AI Readiness Review, and AI setup for individuals, from Anjani Pandey. Firms that want more go on to MetMov's Safe AI Setup and Check."
         canonical="https://www.anjanipandey.com/services"
         jsonLd={{
           // kernel: anjanipandey v1.2 (2026-06-04). All offers price-free in schema
@@ -84,8 +84,8 @@ export default function Services() {
             {
               "@type": "Service",
               "@id": "https://www.anjanipandey.com/services#metmov",
-              "name": "MetMov Safe AI Setup and Diagnose",
-              "description": "Through MetMov, the firm Anjani Pandey founded: a safe AI setup for the whole firm, then Diagnose (14 working days), then an install of about 90 days. For founder-led businesses of INR 10 to 350 crore annual revenue.",
+              "name": "MetMov Safe AI Setup and Check",
+              "description": "Through MetMov, the firm Anjani Pandey founded: a safe AI setup for the whole firm, then the Check, which finds what is breaking in how the firm runs, then the fix in three stages (Stand, Walk, Run). Coach, senior judgment on call, can be added at any point. For founder-led businesses of INR 10 to 350 crore annual revenue.",
               "provider": {
                 "@type": "Organization",
                 "name": "MetMov LLP",
@@ -641,9 +641,9 @@ export default function Services() {
                 <Target size={22} />
               </div>
               <div className="text-xs font-bold uppercase tracking-widest text-white/50 mb-2">For the business</div>
-              <h3 className="text-xl font-bold mb-2 text-white">Safe AI Setup, then Diagnose</h3>
+              <h3 className="text-xl font-bold mb-2 text-white">Safe AI Setup, then the Check</h3>
               <div className="text-sm font-semibold text-white/70 mb-4">MetMov &middot; after a workshop</div>
-              <p className="text-sm text-white/70 leading-relaxed mb-6 flex-grow">When the whole firm is ready, MetMov sets up AI with safety controls first. Diagnose then takes 14 working days and shows what to fix in how the firm runs, and the install after it takes about 90 days.</p>
+              <p className="text-sm text-white/70 leading-relaxed mb-6 flex-grow">When the whole firm is ready, MetMov sets up AI with safety controls first. Next, the Check finds what is breaking in how the firm runs. MetMov then fixes it with your team in three stages, called Stand, Walk and Run, and you decide after each one whether to go on.</p>
               <a href="https://www.metmov.com" target="_blank" rel="noopener noreferrer" data-cta-surface="ladder_operating_spine" className="text-sm font-bold flex items-center gap-2 text-white hover:gap-3 transition-all">
                 See MetMov <ArrowRight size={16} />
               </a>

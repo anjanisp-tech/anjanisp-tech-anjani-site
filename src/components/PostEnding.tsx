@@ -71,7 +71,7 @@ export default function PostEnding({ chapter, compact = false }: { chapter: Chap
         </h3>
         <p className="text-accent-light max-w-2xl">
           {spine
-            ? 'Clear owners, a steady rhythm, and decision rights that do not need you in the room. I install it in 90 days, through MetMov, for founder-led businesses.'
+            ? 'Clear owners, a steady rhythm, and decision rights that do not need you in the room. I install it in stages, through MetMov, for founder-led businesses.'
             : 'A hands-on session where your people build their first AI helper on their own work, with simple rules for using it safely.'}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">

@@ -150,7 +150,7 @@ export default function Home() {
                 // Order follows brand rules v1.6 (2026-11-04): workshop, Readiness Review, MetMov next step, one-person sprints lower down. 8A S17 fix 2, 2026-11-05.
                 { t: 'AI workshops for teams', s: 'For companies. A hands-on session where your people build their first AI helper.', href: '/services#ai-workshops' },
                 { t: 'AI Readiness Review', s: 'For a firm that wants a plan before it buys another AI tool. Over two to three weeks I pick the first jobs worth handing to AI, then build one of them.', href: '/services#ai-readiness-review' },
-                { t: 'Safe AI Setup, then Diagnose, through MetMov', s: 'For a firm that wants more after a workshop. MetMov sets AI up safely across the whole firm, then finds what to fix first.', href: METMOV_URL },
+                { t: 'Safe AI Setup, then the Check, through MetMov', s: 'For a firm that wants more after a workshop. MetMov sets up AI with safety controls across the whole firm, then finds what is breaking in how it runs.', href: METMOV_URL },
                 { t: 'For one person', s: 'Your own working AI system, built with you in a few sessions.', href: '/services#ai-setup-sprint' },
               ].map((o) => {
                 const inner = (
