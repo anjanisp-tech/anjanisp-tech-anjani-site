@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, useSearchParams } from 'react-router-dom';
@@ -171,6 +172,7 @@ export default function TeamCheck() {
             <label className="grid gap-2"><span className={label}>Work email (optional)</span>
               <input type="email" value={a.email || ''} onChange={e => setA({ ...a, email: e.target.value })} className={field} autoComplete="email" /></label>
           </div>
+          <FormNotice>I use your answers to plan AI training for your firm. Your name and email are optional.</FormNotice>
         </div>
       )}
 

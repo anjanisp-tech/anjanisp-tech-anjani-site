@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -349,6 +350,7 @@ export default function Resources() {
                   >
                     {submitting ? 'Sending...' : 'Send Me the Resource'}
                   </button>
+                  <FormNotice>I use your email to send this resource and to reply to you.</FormNotice>
                 </form>
               </>
             ) : (

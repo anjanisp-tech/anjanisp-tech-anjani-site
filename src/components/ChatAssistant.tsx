@@ -1,3 +1,4 @@
+import FormNotice from './FormNotice';
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, X, Send, Loader2, User, Bot, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -373,6 +374,7 @@ export default function ChatAssistant() {
                     >
                       Continue Conversation
                     </button>
+                    <FormNotice>I save your email with this chat and use it to reply to you.</FormNotice>
                     <button
                       type="button"
                       onClick={() => handleLeadSubmit(true)}

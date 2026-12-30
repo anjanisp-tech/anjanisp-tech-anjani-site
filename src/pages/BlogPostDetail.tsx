@@ -12,6 +12,7 @@ import { chapterForPost, postsInChapter } from '../data/chapters';
 import { track } from '../lib/track';
 import { pagePicture, shareImage } from '../lib/cardImage';
 import NotFound from './NotFound';
+import FormNotice from '../components/FormNotice';
 
 interface Comment {
   id: number;
@@ -273,6 +274,7 @@ export default function BlogPostDetail() {
                           {gateStatus === 'loading' ? 'Unlocking...' : 'Unlock Now'}
                         </button>
                       </div>
+                      <FormNotice>I use your email to send the weekly essays. Every email has an unsubscribe link.</FormNotice>
                       {gateStatus === 'success' && (
                         <p className="text-sm font-bold text-slate-900 animate-in fade-in">
                           Success! Unlocking the framework...
@@ -326,6 +328,7 @@ export default function BlogPostDetail() {
                     {newsletterStatus === 'loading' ? 'Joining...' : 'Join Frameworks'}
                   </button>
                 </form>
+                <FormNotice>I use your email to send the weekly essays. Every email has an unsubscribe link.</FormNotice>
                 {newsletterStatus === 'success' && (
                   <p className="mt-4 text-sm font-bold text-white/90 animate-in fade-in slide-in-from-top-2">
                     Welcome! You're now on the list.
@@ -417,6 +420,8 @@ export default function BlogPostDetail() {
                       />
                     </div>
                   </div>
+
+                  <FormNotice>Your name, website and comment are shown on this page. Your email is not shown. I use it only to reply to you.</FormNotice>
 
                   <div className="flex items-center justify-between">
                     <button 

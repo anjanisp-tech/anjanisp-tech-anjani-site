@@ -1,3 +1,4 @@
+import FormNotice from './FormNotice';
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
@@ -60,6 +61,7 @@ export default function WorkshopForm() {
       <label className="grid gap-2"><span className={label}>What should people leave with?</span>
         <textarea rows={3} value={f.goal} onChange={set('goal')} className={field} placeholder="For example: each person uses AI safely on one real task" /></label>
       <input type="text" name="website" value={f.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <FormNotice>I use these details to reply to you and plan the workshop.</FormNotice>
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         <button type="submit" disabled={state === 'sending'} data-cta-surface="workshop_form" className="btn-primary gap-3 px-8 justify-self-start">
           {state === 'sending' ? 'Sending' : 'Send'} <ArrowRight size={18} />

@@ -1,3 +1,4 @@
+import FormNotice from './FormNotice';
 import { useState } from 'react';
 import { Linkedin, Mail, ArrowRight, X, Lock } from 'lucide-react';
 import { LINKEDIN_URL } from '../constants';
@@ -118,6 +119,7 @@ export default function GateOverlay({ resourceTitle, onUnlock }: GateOverlayProp
                 {status === 'loading' ? 'Sending...' : 'Send'}
               </button>
             </div>
+            <FormNotice>I use your email to open this guide and to reply to you.</FormNotice>
             {status === 'success' && (
               <p className="text-sm font-bold text-green-700 animate-in fade-in">
                 Unlocking the full guide...

@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
             <h1 className="text-4xl md:text-6xl font-bold mb-12">Privacy Policy</h1>
             
             <div className="prose prose-lg prose-accent max-w-none text-accent-light">
-              <p className="font-bold">Effective Date: 25 December 2026</p>
+              <p className="font-bold">Effective Date: 31 December 2026</p>
               <p>Website: <a href="https://www.anjanipandey.com/" className="text-accent hover:underline">https://www.anjanipandey.com/</a></p>
               
               <div className="bg-muted/30 p-6 rounded-sm border border-border mb-12">
@@ -92,9 +92,29 @@ export default function PrivacyPolicy() {
                 <li><strong>Legal Obligation</strong>: if required under applicable law</li>
               </ul>
 
-              <h2 className="text-2xl font-bold text-accent mt-12 mb-6">4A. If You Are in India</h2>
+              <h2 id="india" className="text-2xl font-bold text-accent mt-12 mb-6 scroll-mt-28">4A. Privacy Notice for India</h2>
               <p>
-                If you are located in India, personal data is processed under India's Digital Personal Data Protection Act, 2023 and its rules. You can use the rights in section 8 by writing to <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>.
+                I follow India's Digital Personal Data Protection Act, 2023 and its rules. This is what I collect, and why:
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong>Email list:</strong> your email, to send the essays you signed up for</li>
+                <li><strong>Guides and the Starter Kit:</strong> your email and, if you give it, your role, to send what you asked for</li>
+                <li><strong>Contact, workshop and booking forms:</strong> your name, email, company and message, to reply and plan the work</li>
+                <li><strong>AI check, team check and cost calculator:</strong> your answers and contact details, to write your report and reply</li>
+                <li><strong>Chat assistant:</strong> your messages, and your email if you leave it, to answer you and improve the assistant</li>
+                <li><strong>Comments:</strong> your name, website and comment, which are public, and your email, which is not</li>
+              </ul>
+              <p>
+                <strong>Your rights.</strong> You can ask what I hold about you and who has received it. You can ask me to correct, complete, update or delete it. You can also name someone to use these rights if you die or become unable to.
+              </p>
+              <p>
+                <strong>Withdrawing your consent.</strong> Write to <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a> from the email address you gave me. For the email list, use the unsubscribe link in any email. For cookies, use the button in section 9.
+              </p>
+              <p>
+                <strong>Questions and complaints.</strong> Write to Anjani Pandey at <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>. I reply within 30 days. If my reply doesn't settle it, you can complain to the Data Protection Board of India.
+              </p>
+              <p>
+                <strong>If there is a data breach.</strong> If a breach affects your personal data, I tell you without delay. I explain what happened, what it means for you, what I am doing and what you can do.
               </p>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">5. Purpose of Data Processing</h2>
@@ -122,7 +142,14 @@ export default function PrivacyPolicy() {
                 <li>Resolve disputes</li>
                 <li>Enforce agreements</li>
               </ul>
-              <p>If you request deletion, data will be deleted unless retention is legally required.</p>
+              <p>These are the usual periods:</p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>Form answers, chats, bookings and messages: up to 2 years after we were last in touch</li>
+                <li>Email list: until you unsubscribe, and then up to 1 year as a record</li>
+                <li>Comments: until you ask me to remove them</li>
+                <li>Client work and invoices: as long as contracts and tax law require</li>
+              </ul>
+              <p>If you request deletion, data will be deleted unless retention is legally required. Indian rules can require some records to be kept for at least 1 year.</p>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">8. Your Data Protection Rights</h2>
               <p>Depending on your jurisdiction, you have some or all of these rights:</p>
@@ -177,6 +204,8 @@ export default function PrivacyPolicy() {
                 <li>Microsoft: Clarity recordings, only if you press Accept</li>
                 <li>Cal.com: booking calls. Its calendar loads on the booking page and can set its own cookies</li>
                 <li>Resend: sending email and keeping the email list</li>
+                <li>Notion: my private list of enquiries and follow-ups</li>
+                <li>Anthropic: the Claude AI assistant, which helps me sort enquiries and draft replies</li>
                 <li>Cloudflare: the robot check on the Starter Kit form</li>
                 <li>AI chat assistant: Google's Gemini API processes the messages you type into the chat assistant to generate replies</li>
               </ul>
@@ -197,7 +226,7 @@ export default function PrivacyPolicy() {
                 This Privacy Policy can be updated from time to time. The effective date will reflect the latest revision.
               </p>
               <p>
-                Continued use of the website constitutes acceptance of updates.
+                If I want to use your details for a new purpose, I ask you first.
               </p>
             </div>
           </div>

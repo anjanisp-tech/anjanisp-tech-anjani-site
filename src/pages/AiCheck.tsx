@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -214,7 +215,7 @@ export default function AiCheck() {
                   <input type="text" value={f.heard_from} onChange={set('heard_from')} className={field} /></label>
               </div>
               <input type="text" name="website" value={f.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-              <p className="text-sm text-accent-light mb-0">I use your answers only to write your report. I don't share them or add you to a mailing list.</p>
+              <FormNotice>I use your details and answers to write your report and to reply to you. I don't sell them or add you to a mailing list.</FormNotice>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <button type="submit" disabled={!answered || state === 'sending'} className="btn-primary gap-3 px-8 justify-self-start disabled:opacity-50">
                   {state === 'sending' ? 'Sending' : 'See my score'} <ArrowRight size={18} />

@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Filter, X, Loader2, AlertCircle, Search, ArrowDownWideNarrow } from 'lucide-react';
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
@@ -359,6 +360,7 @@ export default function Blog() {
                 {newsletterStatus === 'loading' ? 'Joining...' : 'Subscribe'}
               </button>
             </form>
+            <FormNotice className="mt-4 max-w-md mx-auto">I use your email to send the weekly essays. Every email has an unsubscribe link.</FormNotice>
             {newsletterStatus === 'success' && (
               <p className="mt-4 text-sm font-bold text-slate-900">
                 Welcome! You're now on the list.

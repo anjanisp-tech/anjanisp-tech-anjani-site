@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calculator, ArrowRight, Info, AlertTriangle, TrendingDown, Clock, Users, DollarSign, Globe } from 'lucide-react';
@@ -368,6 +369,7 @@ export default function BottleneckCostCalculator() {
                               {isSubmitting ? 'Saving...' : 'Get My Diagnosis'}
                             </button>
                           </form>
+                          <FormNotice className="mt-4">I use your email and the numbers you entered to write back to you about them.</FormNotice>
                           <p className="text-[10px] text-accent/30 mt-4 font-mono uppercase tracking-widest">
                             No spam. We'll personally review your numbers.
                           </p>

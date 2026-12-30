@@ -1,3 +1,4 @@
+import FormNotice from '../components/FormNotice';
 import { useEffect, useState } from 'react';
 import { Calendar, Mail, Building, User, MessageSquare, Send, ShieldCheck, Zap, Coffee } from 'lucide-react';
 import { FIT_CALL_URL } from '../constants';
@@ -190,6 +191,7 @@ export default function BookCall() {
                       </div>
                     </div>
 
+                    <FormNotice>I use these details to reply to your message.</FormNotice>
                     <button type="submit" disabled={isSubmitting} className="btn-primary w-full py-5 text-lg shadow-primary/10 disabled:opacity-60 disabled:cursor-not-allowed">
                       {isSubmitting ? 'Sending…' : 'Send Inquiry'}
                     </button>
