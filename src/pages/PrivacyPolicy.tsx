@@ -1,8 +1,14 @@
+import { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
 export default function PrivacyPolicy() {
+  // Form notices link to /privacy#india; the page renders after load, so jump there once it exists.
+  useEffect(() => {
+    if (window.location.hash === '#india') document.getElementById('india')?.scrollIntoView();
+  }, []);
+
   return (
     <div className="bg-white min-h-screen">
       <SEO
