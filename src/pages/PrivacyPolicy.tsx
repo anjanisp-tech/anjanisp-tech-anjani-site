@@ -94,7 +94,7 @@ export default function PrivacyPolicy() {
 
               <h2 id="india" className="text-2xl font-bold text-accent mt-12 mb-6 scroll-mt-28">4A. Privacy Notice for India</h2>
               <p>
-                I follow India's Digital Personal Data Protection Act, 2023 and its rules. This is what I collect, and why:
+                This notice is for people in India, under the Digital Personal Data Protection Act, 2023. This is what I collect, and why:
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Email list:</strong> your email, to send the essays you signed up for</li>
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
                 <strong>Withdrawing your consent.</strong> Write to <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a> from the email address you gave me. For the email list, use the unsubscribe link in any email. For cookies, use the button in section 9.
               </p>
               <p>
-                <strong>Questions and complaints.</strong> Write to Anjani Pandey at <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>. I reply within 30 days. If my reply doesn't settle it, you can complain to the Data Protection Board of India.
+                <strong>Questions and complaints.</strong> Write to Anjani Pandey at <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>. I reply within 30 days. From 13 May 2027, if my reply doesn't settle it, you can also complain to the Data Protection Board of India.
               </p>
               <p>
                 <strong>If there is a data breach.</strong> If a breach affects your personal data, I tell you without delay. I explain what happened, what it means for you, what I am doing and what you can do.
