@@ -123,7 +123,7 @@ router.get("/posts/:id", async (req, res) => {
 router.get("/blog/:id/comments", async (req, res) => {
   try {
     const rows = await db.query(
-      "SELECT * FROM comments WHERE post_id = ? ORDER BY created_at ASC",
+      "SELECT id, post_id, parent_id, name, website, comment, is_admin, created_at FROM comments WHERE post_id = ? ORDER BY created_at ASC",
       [req.params.id]
     );
     res.json(rows);
@@ -134,12 +134,22 @@ router.get("/blog/:id/comments", async (req, res) => {
 
 router.post("/blog/:id/comments", async (req, res) => {
   const { id } = req.params;
-  const { name, email, website, phone, comment, parent_id, is_admin } = req.body;
+  const { name, email, website, comment, parent_id } = req.body;
+  // Privacy (2026-12-31): phone is no longer collected; email is never sent back to the public.
+  const phone = null;
   if (!name || !email || !comment) return res.status(400).json({ error: "Name, email, and comment are required" });
   if (!isValidEmail(email)) return res.status(400).json({ error: "Invalid email format" });
   if (comment.length > 5000) return res.status(400).json({ error: "Comment too long (max 5000 characters)" });
   try {
-    const { sendNotification } = await getUtils();
+    const { sendNotification, adminAuth } = await getUtils();
+
+    // Only a signed-in admin can post as admin. Anyone else is refused.
+    const is_admin = !!req.body.is_admin;
+    if (is_admin) {
+      let allowed = false;
+      adminAuth(req, res, () => { allowed = true; });
+      if (!allowed) return;
+    }
 
     let commentObj;
     const dbType = await db.getDbType();
@@ -163,7 +173,8 @@ router.post("/blog/:id/comments", async (req, res) => {
     }
 
     await sendNotification(`New Comment on ${id}`, `From: ${name}\nComment: ${comment}`).catch(() => {});
-    res.status(201).json(commentObj);
+    const { email: _email, phone: _phone, ...publicComment } = commentObj || {};
+    res.status(201).json(publicComment);
   } catch (err: any) {
     res.status(500).json({ error: "Failed to save comment", details: err.message });
   }

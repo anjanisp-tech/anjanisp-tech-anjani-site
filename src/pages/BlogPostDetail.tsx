@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Tag, MessageSquare, User, Mail, Globe, Send, Phone, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Tag, MessageSquare, User, Mail, Globe, Send, ArrowRight } from 'lucide-react';
 import Markdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import { useState, useEffect } from 'react';
@@ -16,9 +16,7 @@ import NotFound from './NotFound';
 interface Comment {
   id: number;
   name: string;
-  email: string;
   website?: string;
-  phone?: string;
   comment: string;
   parent_id?: number;
   is_admin: number;
@@ -46,7 +44,6 @@ export default function BlogPostDetail() {
     name: '',
     email: '',
     website: '',
-    phone: '',
     comment: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -145,7 +142,7 @@ export default function BlogPostDetail() {
       if (response.ok) {
         const newComment = await response.json();
         setComments(prev => [newComment, ...prev]);
-        setFormData({ name: '', email: '', website: '', phone: '', comment: '' });
+        setFormData({ name: '', email: '', website: '', comment: '' });
         setSubmitStatus('success');
       } else {
         const errorData = await response.json().catch(() => ({}));
@@ -403,20 +400,6 @@ export default function BlogPostDetail() {
                         />
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-accent/40 ml-1">Phone (Optional)</label>
-                      <div className="relative">
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-accent/20" size={18} />
-                        <input 
-                          type="tel" 
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleInputChange}
-                          placeholder="Your Phone Number" 
-                          className="w-full pl-12 pr-4 py-3 rounded-sm border border-border focus:border-accent bg-white outline-none transition-all text-sm"
-                        />
-                      </div>
-                    </div>
                   </div>
 
                   <div className="space-y-2">
@@ -474,12 +457,6 @@ export default function BlogPostDetail() {
                                   <a href={c.website} target="_blank" rel="noopener noreferrer" className="text-accent/30 hover:text-accent transition-colors" title="Website">
                                     <Globe size={14} />
                                   </a>
-                                )}
-                                {c.phone && (
-                                  <span className="text-accent/30 flex items-center gap-1 text-xs" title="Phone">
-                                    <Phone size={12} />
-                                    {c.phone}
-                                  </span>
                                 )}
                               </div>
                             </div>
