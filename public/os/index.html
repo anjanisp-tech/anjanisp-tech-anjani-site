@@ -213,7 +213,6 @@
 <!-- 2026-10-02: /os sits outside the React app, so it never loaded the Google tag and its
      visits and Starter Kit sign-ups were invisible. Same tag and consent rules as index.html. -->
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2WDLCDDDDC"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
@@ -250,6 +249,24 @@
         send_page_view: true,
         debug_mode: false
       });
+      // Since 2026-12-31 (Anjani): Google's script itself loads only after Accept, so Google gets
+      // nothing before that. Called on page load, and by the cookie banner when the visitor accepts.
+      window['apLoadAnalytics'] = function () {
+        try { if (localStorage.getItem('ap-cookie-consent-v2') !== 'granted') return; } catch (e) { return; }
+        window['ga-disable-G-2WDLCDDDDC'] = false;
+        if (window.__apGaLoaded) return;
+        window.__apGaLoaded = true;
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-2WDLCDDDDC';
+        document.head.appendChild(g);
+      };
+      // Called by the cookie banner when the visitor declines.
+      window['apStopAnalytics'] = function () {
+        window['ga-disable-G-2WDLCDDDDC'] = true;
+        if (window.__apGaLoaded) setTimeout(function () { location.reload(); }, 400);
+      };
+      window['apLoadAnalytics']();
     </script>
     <!-- Microsoft Clarity, consent rules inside the file (2026-12-25) -->
     <script src="/clarity.js" defer></script>
