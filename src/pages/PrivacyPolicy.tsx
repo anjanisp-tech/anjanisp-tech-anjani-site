@@ -100,8 +100,10 @@ export default function PrivacyPolicy() {
 
               <h2 id="india" className="text-2xl font-bold text-accent mt-12 mb-6 scroll-mt-28">4A. Privacy Notice for India</h2>
               <p>
-                This notice is for people in India, under the Digital Personal Data Protection Act, 2023. This is what I collect, and why:
+                This notice is for people in India, under the Digital Personal Data Protection Act, 2023.{' '}
+                <a href="#hindi" lang="hi" className="text-accent underline underline-offset-4">हिंदी में पढ़ें</a>. For any other Indian language, write to me and I will send it to you.
               </p>
+              <p>This is what I collect, and why:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Email list:</strong> your email, to send the essays you signed up for</li>
                 <li><strong>Guides and the Starter Kit:</strong> your email and, if you give it, your role, to send what you asked for</li>
@@ -111,17 +113,35 @@ export default function PrivacyPolicy() {
                 <li><strong>Comments:</strong> your name, website and comment, which are public, and your email, which is not</li>
               </ul>
               <p>
-                <strong>Your rights.</strong> You can ask what I hold about you and who has received it. You can ask me to correct, complete, update or delete it. You can also name someone to use these rights if you die or become unable to.
+                <strong>Your rights.</strong> You can ask what I hold about you and who has received it. You can ask me to correct, complete, update or delete it. You can also nominate someone to use these rights if you die or become unable to.
               </p>
               <p>
                 <strong>Withdrawing your consent.</strong> Write to <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a> from the email address you gave me. For the email list, use the unsubscribe link in any email. For cookies, use the button in section 9.
               </p>
               <p>
-                <strong>Questions and complaints.</strong> Write to Anjani Pandey at <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>. I reply within 30 days. From 13 May 2027, if my reply doesn't settle it, you can also complain to the Data Protection Board of India.
+                <strong>Questions and complaints (grievances).</strong> Your privacy contact is Anjani Pandey. Write to <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a>. I reply within 30 days. From 13 May 2027, if my reply doesn't settle it, you can also complain to the Data Protection Board of India.
               </p>
               <p>
                 <strong>If there is a data breach.</strong> If a breach affects your personal data, I tell you without delay. I explain what happened, what it means for you, what I am doing and what you can do.
               </p>
+
+              <div id="hindi" lang="hi" className="scroll-mt-28 border-l-2 border-border pl-6">
+                <h3 className="text-xl font-bold text-accent mt-12 mb-4">भारत के लिए गोपनीयता सूचना</h3>
+                <p>यह सूचना भारत में रहने वाले लोगों के लिए है। यह डिजिटल पर्सनल डेटा प्रोटेक्शन एक्ट, 2023 के तहत दी गई है।</p>
+                <p>मैं कौन सी जानकारी लेता हूँ, और क्यों:</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li><strong>ईमेल सूची:</strong> आपका ईमेल, ताकि आपको वे लेख भेज सकूँ जिनके लिए आपने नाम लिखवाया है</li>
+                  <li><strong>गाइड और स्टार्टर किट:</strong> आपका ईमेल, और अगर आप बताएँ तो आपका पद, ताकि आपकी माँगी हुई चीज़ भेज सकूँ</li>
+                  <li><strong>संपर्क, वर्कशॉप और बुकिंग फ़ॉर्म:</strong> आपका नाम, ईमेल, कंपनी और संदेश, ताकि जवाब दे सकूँ और काम की योजना बना सकूँ</li>
+                  <li><strong>AI जाँच, टीम जाँच और लागत कैलकुलेटर:</strong> आपके जवाब और संपर्क जानकारी, ताकि आपकी रिपोर्ट बना सकूँ और जवाब दे सकूँ</li>
+                  <li><strong>चैट सहायक:</strong> आपके संदेश, और अगर आप दें तो आपका ईमेल, ताकि आपको जवाब मिल सके और सहायक बेहतर हो सके</li>
+                  <li><strong>टिप्पणियाँ:</strong> आपका नाम, वेबसाइट और टिप्पणी, जो सबको दिखती हैं, और आपका ईमेल, जो किसी को नहीं दिखता</li>
+                </ul>
+                <p><strong>आपके अधिकार।</strong> आप पूछ सकते हैं कि मेरे पास आपकी कौन सी जानकारी है और वह किसे दी गई है। आप उसे ठीक करवा सकते हैं, पूरी करवा सकते हैं, अपडेट करवा सकते हैं या हटवा सकते हैं। आप किसी व्यक्ति को नामित भी कर सकते हैं, जो आपकी मृत्यु होने पर या आपके असमर्थ होने पर इन अधिकारों का उपयोग करे।</p>
+                <p><strong>सहमति वापस लेना।</strong> जिस ईमेल पते से आपने जानकारी दी थी, उसी से <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a> पर लिखें। ईमेल सूची के लिए किसी भी ईमेल में दिए गए unsubscribe लिंक को दबाएँ। कुकी के लिए भाग 9 का बटन दबाएँ।</p>
+                <p><strong>सवाल और शिकायत।</strong> अंजनी पांडेय को <a href="mailto:contact@anjanipandey.com" className="text-accent hover:underline">contact@anjanipandey.com</a> पर लिखें। मैं 30 दिन के अंदर जवाब देता हूँ। अगर मेरे जवाब से बात न सुलझे, तो 13 मई 2027 से आप भारत के डेटा प्रोटेक्शन बोर्ड में भी शिकायत कर सकते हैं।</p>
+                <p><strong>अगर डेटा लीक हो जाए।</strong> अगर किसी लीक का असर आपकी जानकारी पर पड़ता है, तो मैं आपको बिना देरी के बताता हूँ। मैं बताता हूँ कि क्या हुआ, आप पर क्या असर हो सकता है, मैं क्या कर रहा हूँ और आप क्या कर सकते हैं।</p>
+              </div>
 
               <h2 className="text-2xl font-bold text-accent mt-12 mb-6">5. Purpose of Data Processing</h2>
               <p>Personal data can be used to:</p>
