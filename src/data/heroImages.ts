@@ -21,6 +21,7 @@ export const HERO_IMAGES: ReadonlySet<string> = new Set([
   'blog-operator-to-builder-my-own-report-lied',
   'blog-the-loyalty-tax-on-a-growing-company',
   'blog-the-question-nobody-asked-me-at-year-five',
+  'blog-the-skill-that-got-me-here-holds-me-back',
   'blog-the-stamp-said-twelve-checks-ran-two-had',
   'blog-three-launches-in-one-week-is-a-warning',
   'blog-two-leaders-one-goal-two-definitions',
